@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head><meta charset="UTF-8"><title>我的最愛</title></head>
+<body>
+  <h1>我的最愛</h1>
+  <div id="list"></div>
+  <script>
+    fetch('links.json')
+      .then(r => r.json())
+      .then(links => {
+        document.getElementById('list').innerHTML = links
+          .map(l => `<p><a href="${l.url}" target="_blank">${l.name}</a></p>`)
+          .join('');
+      });
+  </script>
+</body>
+</html>
